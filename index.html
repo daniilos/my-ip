@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'unsafe-inline'; connect-src https://api.ipify.org https://api64.ipify.org https://one.one.one.one; base-uri 'none'; form-action 'none'">
+<title>Мой IP</title>
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; box-sizing: border-box; text-align: center; font: 18px/1.5 system-ui, sans-serif; color: var(--tg-theme-text-color, #1c1c1e); background: var(--tg-theme-bg-color, #fff); }
+#ip { font-size: 24px; font-weight: 600; overflow-wrap: anywhere; }
+button { margin-top: 16px; padding: 12px 24px; border: 0; border-radius: 12px; font: inherit; color: var(--tg-theme-button-text-color, #fff); background: var(--tg-theme-button-color, #1a6fc4); }
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<div id="ip" role="status">Определяю IP…</div>
+<div id="note"></div>
+<button id="retry" type="button" hidden>Повторить</button>
+</main>
+</body>
+</html>
