@@ -1,8 +1,14 @@
-// Узнаёт внешний IP, страну и модель Android и отдаёт их боту, который открыл страницу. Ничего не хранит.
+// Узнаёт внешний IP, страну, систему и модель Android и отдаёт их боту, который открыл страницу. Ничего не хранит.
 const el = id => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
 const inTelegram = !!tg && tg.platform !== 'unknown';
 
+function system() {   // iPad называет себя Mac, выдаёт его сенсорный экран
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  return /Macintosh/.test(ua) ? (navigator.maxTouchPoints > 1 ? 'ios' : 'macos') : '';
+}
 async function read(url) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 6000);
   try { return await (await fetch(url, { signal: stop.signal, cache: 'no-store' })).text(); }
@@ -17,7 +23,8 @@ async function findIps() {
   if (!ips.length && ip) ips.push(ip[1]);
   // Telegram на Android дописывает модель в User-Agent; на iPhone её узнать нельзя
   const ua = navigator.userAgent.match(/Telegram-Android\/\S+ \(([^;]+); (Android [\d.]+)/);
-  return { ips: [...new Set(ips)], ...(loc ? { geo: loc[1] } : {}), ...(ua ? { dev: `${ua[1].trim()}, ${ua[2]}` } : {}) };
+  const os = system();
+  return { ips: [...new Set(ips)], ...(os ? { os } : {}), ...(loc ? { geo: loc[1] } : {}), ...(ua ? { dev: `${ua[1].trim()}, ${ua[2]}` } : {}) };
 }
 async function run() {
   el('retry').hidden = true; el('note').textContent = ''; el('ip').textContent = 'Определяю IP…';
